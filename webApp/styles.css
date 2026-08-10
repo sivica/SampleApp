@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8f7fc;
+  color: #25232b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(103, 80, 164, 0.18), transparent 34%),
+    #f8f7fc;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.app-card {
+  width: min(100%, 430px);
+  padding: 40px 28px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(103, 80, 164, 0.12);
+  border-radius: 30px;
+  box-shadow: 0 22px 70px rgba(48, 38, 82, 0.14);
+}
+
+.app-mark {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  place-items: center;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(145deg, #8068bf, #4f378f);
+  border-radius: 20px;
+  box-shadow: 0 10px 22px rgba(103, 80, 164, 0.28);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #6750a4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 10vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+.greeting {
+  margin: 12px 0 26px;
+  color: #625e6c;
+  font-size: 18px;
+}
+
+.counter {
+  display: grid;
+  gap: 4px;
+  margin: 0 auto 26px;
+  padding: 18px;
+  background: #f2effa;
+  border-radius: 20px;
+}
+
+.counter-label {
+  color: #625e6c;
+  font-size: 14px;
+}
+
+.counter strong {
+  color: #4f378f;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.primary-button {
+  color: #fff;
+  font-weight: 700;
+  background: #6750a4;
+  border: 0;
+  box-shadow: 0 9px 20px rgba(103, 80, 164, 0.25);
+}
+
+.secondary-button {
+  margin-top: 12px;
+  color: #4f378f;
+  font-weight: 700;
+  background: transparent;
+  border: 1px solid rgba(103, 80, 164, 0.35);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: scale(0.98);
+}
+
+.install-note {
+  margin: 22px 4px 0;
+  color: #716d78;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .secondary-button {
+    transition: none;
+  }
+}
