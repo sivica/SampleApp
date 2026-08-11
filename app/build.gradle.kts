@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,6 +7,24 @@ plugins {
 
 val buildVersionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
 val buildVersionName = providers.gradleProperty("versionName").orNull ?: "1.0"
+val localProperties = Properties().apply {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { load(it) }
+    }
+}
+val uploadKeystore = providers.gradleProperty("sampleappUploadKeystore").orNull
+    ?.let { rootProject.file(it) }
+    ?: rootProject.file("upload-key.jks")
+val uploadStorePassword = providers.gradleProperty("sampleappUploadStorePassword").orNull
+    ?: System.getenv("SAMPLEAPP_UPLOAD_STORE_PASSWORD")
+    ?: localProperties.getProperty("sampleapp.upload.storePassword")
+val uploadKeyAlias = providers.gradleProperty("sampleappUploadKeyAlias").orNull
+    ?: System.getenv("SAMPLEAPP_UPLOAD_KEY_ALIAS")
+    ?: localProperties.getProperty("sampleapp.upload.keyAlias", "sampleapp-upload")
+val uploadKeyPassword = providers.gradleProperty("sampleappUploadKeyPassword").orNull
+    ?: System.getenv("SAMPLEAPP_UPLOAD_KEY_PASSWORD")
+    ?: localProperties.getProperty("sampleapp.upload.keyPassword")
 
 android {
     namespace = "com.example.sampleapp"
@@ -15,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.sampleapp"
+        applicationId = "com.ivicastojanoski.sampleapp2026"
         minSdk = 24
         targetSdk = 36
         versionCode = buildVersionCode
@@ -24,8 +44,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            if (uploadKeystore.exists()) {
+                storeFile = uploadKeystore
+                storePassword = uploadStorePassword.orEmpty()
+                keyAlias = uploadKeyAlias
+                keyPassword = uploadKeyPassword.orEmpty()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }
@@ -41,6 +73,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
