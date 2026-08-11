@@ -1,0 +1,17 @@
+{
+  "name": "SampleApp",
+  "short_name": "SampleApp",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fc",
+  "theme_color": "#6750a4",
+  "description": "A small cross-platform sample app.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
