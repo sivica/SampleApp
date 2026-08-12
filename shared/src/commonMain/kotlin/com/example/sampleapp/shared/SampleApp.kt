@@ -35,6 +35,7 @@ fun SampleApp() {
 @Composable
 private fun SampleContent(contentPadding: PaddingValues) {
     var tapCount by remember { mutableIntStateOf(0) }
+    val tapGoal = 5
 
     Column(
         modifier = Modifier
@@ -45,6 +46,7 @@ private fun SampleContent(contentPadding: PaddingValues) {
     ) {
         Text(text = "Hello ${platformName()}!")
         Text(text = "Taps: $tapCount")
+        Text(text = "Goal: ${minOf(tapCount, tapGoal)}/$tapGoal")
         Row(
             modifier = Modifier.padding(horizontal = 24.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -62,6 +64,12 @@ private fun SampleContent(contentPadding: PaddingValues) {
             ) {
                 Text(text = "Reset")
             }
+        }
+        Button(
+            modifier = Modifier.padding(top = 8.dp),
+            onClick = { tapCount += tapGoal }
+        ) {
+            Text(text = "Add $tapGoal")
         }
     }
 }
